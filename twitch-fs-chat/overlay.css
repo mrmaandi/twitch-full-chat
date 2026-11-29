@@ -115,7 +115,7 @@ video:fullscreen[data-tfc-video-position="right"] { object-position: right cente
 #tfc-settings-frame {
   display: block;
   width: 100%;
-  height: min(430px, calc(100vh - 24px));
+  height: min(480px, calc(100vh - 24px));
   border: 0;
 }
 
