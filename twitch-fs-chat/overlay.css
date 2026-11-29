@@ -1,3 +1,10 @@
+:fullscreen[data-tfc-video-position="left"] video,
+video:fullscreen[data-tfc-video-position="left"] { object-position: left center !important; }
+:fullscreen[data-tfc-video-position="center"] video,
+video:fullscreen[data-tfc-video-position="center"] { object-position: center center !important; }
+:fullscreen[data-tfc-video-position="right"] video,
+video:fullscreen[data-tfc-video-position="right"] { object-position: right center !important; }
+
 #tfc-overlay {
   position: absolute;
   left: 12px;
@@ -108,7 +115,7 @@
 #tfc-settings-frame {
   display: block;
   width: 100%;
-  height: min(390px, calc(100vh - 24px));
+  height: min(480px, calc(100vh - 24px));
   border: 0;
 }
 
