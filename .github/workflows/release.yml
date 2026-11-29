@@ -2,8 +2,8 @@ name: Build and publish extension
 
 on:
   push:
-    tags:
-      - "v*"
+    branches:
+      - main
 
 permissions:
   contents: write
@@ -18,12 +18,8 @@ jobs:
       - name: Package extension
         shell: bash
         run: |
-          VERSION="${GITHUB_REF_NAME#v}"
-          MANIFEST_VERSION="$(jq -r '.version' twitch-fs-chat/manifest.json)"
-          if [[ "$MANIFEST_VERSION" != "$VERSION" ]]; then
-            echo "Tag version $VERSION does not match manifest version $MANIFEST_VERSION" >&2
-            exit 1
-          fi
+          VERSION="$(jq -r '.version' twitch-fs-chat/manifest.json)"
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
           mkdir -p dist
           (cd twitch-fs-chat && zip -r "../dist/twitch-full-chat-v${VERSION}.zip" .)
 
@@ -31,7 +27,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" \
-            "dist/twitch-full-chat-${GITHUB_REF_NAME}.zip" \
-            --title "Twitch Full Chat ${GITHUB_REF_NAME#v}" \
+          gh release create "v${VERSION}" \
+            "dist/twitch-full-chat-v${VERSION}.zip" \
+            --target "$GITHUB_SHA" \
+            --title "Twitch Full Chat ${VERSION}" \
             --generate-notes
