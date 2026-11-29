@@ -1,4 +1,4 @@
-const DEFAULTS = { side: "left", background: true, osrsTheme: false, bottom: 10, maxMessages: 8, underControls: true, keepMessages: false };
+const DEFAULTS = { side: "left", videoPosition: "center", background: true, osrsTheme: false, bottom: 10, maxMessages: 8, underControls: true, keepMessages: false };
 
 const bg = document.getElementById("background");
 const osrsTheme = document.getElementById("osrsTheme");
@@ -9,11 +9,13 @@ const maxVal = document.getElementById("maxVal");
 const under = document.getElementById("underControls");
 const keepMessages = document.getElementById("keepMessages");
 const sideRadios = document.querySelectorAll('input[name="side"]');
+const videoPositionRadios = document.querySelectorAll('input[name="videoPosition"]');
 
 function save() {
   const side = [...sideRadios].find((r) => r.checked)?.value || "left";
   chrome.storage.sync.set({
     side,
+    videoPosition: [...videoPositionRadios].find((r) => r.checked)?.value || "center",
     background: bg.checked,
     osrsTheme: osrsTheme.checked,
     bottom: Number(bottom.value),
@@ -25,6 +27,7 @@ function save() {
 
 chrome.storage.sync.get(DEFAULTS, (s) => {
   sideRadios.forEach((r) => (r.checked = r.value === s.side));
+  videoPositionRadios.forEach((r) => (r.checked = r.value === s.videoPosition));
   bg.checked = s.background;
   osrsTheme.checked = s.osrsTheme;
   bottom.value = s.bottom;
@@ -36,6 +39,7 @@ chrome.storage.sync.get(DEFAULTS, (s) => {
 });
 
 sideRadios.forEach((r) => r.addEventListener("change", save));
+videoPositionRadios.forEach((r) => r.addEventListener("change", save));
 bg.addEventListener("change", save);
 osrsTheme.addEventListener("change", save);
 bottom.addEventListener("input", () => {

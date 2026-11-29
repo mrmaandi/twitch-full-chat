@@ -6,13 +6,13 @@
 
   let enabled = true;
   let overlay, list, input, debugEl;
-  let settingsPanel, settingsFrame;
+  let settingsPanel, settingsFrame, videoFullscreen;
   const messageTimers = new Map();
   const stats = { mutations: 0, linesSeen: 0, mirrored: 0, errors: 0, lastError: "", skippedNoName: 0 };
   const log = (...a) => console.log("[TFC]", ...a);
 
   // ---- User settings (set from the toolbar popup, saved in chrome.storage.sync) ----
-  const DEFAULTS = { side: "left", background: true, osrsTheme: false, bottom: 10, maxMessages: 8, underControls: true, keepMessages: false };
+  const DEFAULTS = { side: "left", videoPosition: "center", background: true, osrsTheme: false, bottom: 10, maxMessages: 8, underControls: true, keepMessages: false };
   let settings = { ...DEFAULTS };
 
   function clearMessageTimers(message) {
@@ -47,6 +47,15 @@
   }
 
   function applySettings() {
+    const fullscreen = document.fullscreenElement;
+    if (videoFullscreen && videoFullscreen !== fullscreen) {
+      videoFullscreen.removeAttribute("data-tfc-video-position");
+    }
+    videoFullscreen = fullscreen;
+    if (fullscreen) {
+      const position = ["left", "center", "right"].includes(settings.videoPosition) ? settings.videoPosition : "center";
+      fullscreen.setAttribute("data-tfc-video-position", position);
+    }
     if (!overlay) return;
     overlay.classList.toggle("tfc-right", settings.side === "right");
     overlay.classList.toggle("tfc-nobg", !settings.background);
@@ -225,6 +234,7 @@
   }
 
   function onFullscreenChange() {
+    applySettings();
     if (document.fullscreenElement && enabled) {
       placeOverlay();
       // Twitch builds the controls layer slightly after fullscreen starts: re-check

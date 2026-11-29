@@ -17,6 +17,8 @@ fullscreen.
 Press **Alt+V** in fullscreen to open the settings over the video. Enable **Keep
 messages on screen** to keep messages visible until newer messages push them
 out at the configured maximum. Disable it to resume the usual timed fade.
+Use **Video position** to align the fullscreen video left, center, or right on
+wide displays; the chat side can be configured independently.
 
 ## Releases
 
